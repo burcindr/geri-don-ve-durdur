@@ -25,10 +25,9 @@ Kanıt dosyaları:
 
 - evidence/lab-auth.log
 - evidence/lab-alerts.json
-- evidence/calistirma-ciktisi.txt
 - evidence/gun5/
 
-Test: 7 test geçti. Çıktı evidence/unittest.txt içinde.
+Test: 7 test geçti.
 
 ---
 
@@ -59,7 +58,6 @@ Evidence files:
 
 - evidence/lab-auth.log
 - evidence/lab-alerts.json
-- evidence/calistirma-ciktisi.txt
 - evidence/gun5/
 
-Test: 7 tests passed. The output is in evidence/unittest.txt.
+Test: 7 tests passed.

@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 .venv/
+docs/build_reports.py
+docs/make_diagram.py
+evidence/_test_alerts.json

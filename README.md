@@ -70,7 +70,8 @@ Parola doğruysa, kaynak adres tanıdıksa ve saat normalse araç bunu ayırt ed
 - `docs/Gun6_Atlatma.md`
 - `docs/Final_Rapor.pdf`
 - `docs/Sunum.pdf`
-- `evidence/` ölçüm çıktıları ve gün 5 görüntüleri
+- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-alerts.json`
+- `evidence/gun5/` gün 5 görüntüleri
 
 PDF raporların içinde önce Türkçe, sonra İngilizce metin vardır.
 
@@ -148,6 +149,7 @@ Addresses in the sample logs are documentation addresses: `192.0.2.0/24` and `19
 - `docs/Gun6_Atlatma.md`
 - `docs/Final_Rapor.pdf`
 - `docs/Sunum.pdf`
-- `evidence/` measurement output and day-5 screenshots
+- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-alerts.json`
+- `evidence/gun5/` day-5 screenshots
 
 The PDF reports contain the Turkish text first, then the English text.

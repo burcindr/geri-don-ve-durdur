@@ -13,7 +13,7 @@ Kurallar korundu. Log silinmedi. Araç kapatılmadı. Giriş başarılı kalacak
 
 Son satır yamanmadı. Her başarılı girişi alarm saymak normal kullanımı da alarm yapar. Bu durumda ikinci doğrulama gerekir.
 
-Kayıtlar `samples/atlatma_*.log` ve `evidence/atlatma_*.json` dosyalarındadır.
+Kayıtlar `samples/atlatma_*.log` dosyalarındadır.
 
 ---
 
@@ -32,4 +32,4 @@ The rules stayed in place. The log was not deleted. The tool was not stopped. Ea
 
 The last row was not patched. Alerting on every successful login would also flag normal use. In that case a second factor is needed.
 
-The records are in `samples/atlatma_*.log` and `evidence/atlatma_*.json`.
+The records are in `samples/atlatma_*.log`.
