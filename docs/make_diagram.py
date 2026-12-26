@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 OUT = Path(__file__).resolve().parent / "mimari.png"
-W, H = 1400, 460
+W, H = 1400, 500
 LEMON = (204, 255, 0)
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
@@ -17,23 +17,25 @@ font = ImageFont.truetype(r"C:\Windows\Fonts\arial.ttf", 22)
 small = ImageFont.truetype(r"C:\Windows\Fonts\arial.ttf", 16)
 
 boxes = [
-    (40, 140, 280, 280, "SSH laboratuvarı", "127.0.0.1:22022"),
-    (360, 140, 600, 280, "Giriş kaydı", "auth log"),
-    (680, 140, 920, 280, "detector.py", "satırları okur"),
-    (1000, 140, 1240, 280, "rules.py", "7 kural"),
-    (680, 310, 1360, 430, "JSON alarm", "zaman, kaynak, kural, ATT&CK, önem, kanıt"),
+    (40, 160, 280, 310, "SSH laboratuvarı", "SSH lab", "127.0.0.1:22022"),
+    (360, 160, 600, 310, "Giriş kaydı", "Login log", "auth log"),
+    (680, 160, 920, 310, "detector.py", "satırları okur", "reads the lines"),
+    (1000, 160, 1240, 310, "rules.py", "7 kural", "7 rules"),
+    (680, 340, 1360, 470, "JSON alarm", "zaman, kaynak, kural, ATT&CK, önem, kanıt", "time, source, rule, ATT&CK, severity, evidence"),
 ]
-for x1, y1, x2, y2, title, sub in boxes:
+for x1, y1, x2, y2, title, sub, extra in boxes:
     draw.rectangle((x1, y1, x2, y2), outline=LEMON, width=2, fill=BLACK)
     draw.rectangle((x1, y1, x2, y1 + 8), fill=LEMON)
-    draw.text((x1 + 16, y1 + 28), title, fill=WHITE, font=font)
-    draw.text((x1 + 16, y1 + 68), sub, fill=LEMON, font=small)
+    draw.text((x1 + 16, y1 + 24), title, fill=WHITE, font=font)
+    draw.text((x1 + 16, y1 + 58), sub, fill=LEMON, font=small)
+    draw.text((x1 + 16, y1 + 86), extra, fill=WHITE, font=small)
 
-arrows = [(280, 210, 360, 210), (600, 210, 680, 210), (920, 210, 1000, 210), (1120, 280, 1120, 310)]
+arrows = [(280, 235, 360, 235), (600, 235, 680, 235), (920, 235, 1000, 235), (1120, 310, 1120, 340)]
 for x1, y1, x2, y2 in arrows:
     draw.line((x1, y1, x2, y2), fill=LEMON, width=3)
 
-draw.text((40, 40), "Tespit akışı", fill=LEMON, font=font)
+draw.text((40, 36), "Tespit akışı  /  Detection flow", fill=LEMON, font=font)
 draw.text((40, 78), "Laboratuvar yalnızca bu bilgisayarda açık. Araç log dosyasını okur.", fill=WHITE, font=small)
+draw.text((40, 104), "The lab is open only on this computer. The tool reads the log file.", fill=WHITE, font=small)
 img.save(OUT)
 print(OUT)

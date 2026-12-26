@@ -14,3 +14,22 @@ Kurallar korundu. Log silinmedi. Araç kapatılmadı. Giriş başarılı kalacak
 Son satır yamanmadı. Her başarılı girişi alarm saymak normal kullanımı da alarm yapar. Bu durumda ikinci doğrulama gerekir.
 
 Kayıtlar `samples/atlatma_*.log` ve `evidence/atlatma_*.json` dosyalarındadır.
+
+---
+
+# Day 6 — Evasion record
+
+No classmate pairing was done. The attempts were made alone on 26 December 2026, against my own tool.
+
+The rules stayed in place. The log was not deleted. The tool was not stopped. Each attempt still had to finish with a successful login.
+
+| Time | Attempt | First result | After the patch |
+| --- | --- | --- | --- |
+| 19:55 | Spread the attempts over 20 minutes | v1 missed it | v2 caught it |
+| 19:56 | One night login from a new address | caught | caught |
+| 19:56 | Split the failures across two addresses, succeed from the usual address | no alert | RULE-SPLIT-SOURCE caught it |
+| 19:56 | Familiar address, work hours, one correct password | no alert | no alert |
+
+The last row was not patched. Alerting on every successful login would also flag normal use. In that case a second factor is needed.
+
+The records are in `samples/atlatma_*.log` and `evidence/atlatma_*.json`.
