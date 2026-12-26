@@ -7,6 +7,6 @@ test_slow_attempts_bypass_v1_and_v2_catches_them (test_detector.DetectorTests.te
 test_split_sources_are_caught_after_the_patch (test_detector.DetectorTests.test_split_sources_are_caught_after_the_patch) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.351s
+Ran 7 tests in 0.366s
 
 OK

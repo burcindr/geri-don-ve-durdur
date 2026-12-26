@@ -6,7 +6,7 @@
   "alert_count": 3,
   "alerts": [
     {
-      "timestamp": "2026-12-26T15:53:00Z",
+      "timestamp": "2026-12-26T17:00:13Z",
       "source": "172.18.0.1",
       "rule": "RULE-FAIL-BURST",
       "attack_id": "T1110",
@@ -14,7 +14,7 @@
       "evidence": "5 failed logins for labuser from 172.18.0.1 within 10 minutes."
     },
     {
-      "timestamp": "2026-12-26T15:53:00Z",
+      "timestamp": "2026-12-26T17:00:13Z",
       "source": "172.18.0.1",
       "rule": "RULE-FAIL-THEN-SUCCESS",
       "attack_id": "T1078",
@@ -22,7 +22,7 @@
       "evidence": "5 failed logins for labuser from 172.18.0.1 were followed by a successful login."
     },
     {
-      "timestamp": "2026-12-26T15:53:00Z",
+      "timestamp": "2026-12-26T17:00:13Z",
       "source": "172.18.0.1",
       "rule": "RULE-SLOW-BURST",
       "attack_id": "T1110",

@@ -1,5 +1,5 @@
 {
-  "input": "samples/atlatma_yeni_ip.log",
+  "input": "samples\\atlatma_yeni_ip.log",
   "profile": "v2",
   "events": 1,
   "skipped_lines": 0,

@@ -1,0 +1,29 @@
+﻿26 Aralık 2026 laboratuvar çalıştırması
+
+docker compose -f lab/docker-compose.yml up -d --force-recreate --no-deps
+colonial-lab-ssh 127.0.0.1:22022->22/tcp
+
+baseline login ok
+attempt 1: failed
+attempt 2: failed
+attempt 3: failed
+attempt 4: failed
+attempt 5: failed
+final: accepted
+
+python detector.py --input evidence/lab-auth.log --baseline evidence/lab-baseline.log --output evidence/lab-alerts.json --profile v2
+events 7  alerts 3
+
+RULE-FAIL-BURST
+RULE-FAIL-THEN-SUCCESS
+RULE-SLOW-BURST
+
+python detector.py --input samples/attack.log --baseline samples/baseline.log --output evidence/attack-alerts.json --profile v2
+events 7  alerts 8
+
+python detector.py --input samples/benign.log --baseline samples/baseline.log --output evidence/benign-alerts.json --profile v2
+events 5  alerts 0
+
+python -m unittest discover -s tests -v
+Ran 7 tests
+OK

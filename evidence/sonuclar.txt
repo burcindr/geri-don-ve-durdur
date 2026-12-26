@@ -16,7 +16,7 @@ Yavaş deneme
 v1 alarm: 2 (NEW-SOURCE, ODD-HOUR). FAIL-BURST ve FAIL-THEN-SUCCESS yok.
 v2 alarm: 4. SLOW-BURST ve FAIL-THEN-SUCCESS eklendi.
 
-Canlı laboratuvar
+Canlı laboratuvar, 26 Aralık 2026 20:00 yeniden çalıştırıldı
 Adres: 127.0.0.1:22022
 Önce bir başarılı giriş baseline oldu.
 Sonra 5 başarısız, 1 başarılı.

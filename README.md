@@ -63,7 +63,11 @@ Parola doğruysa, kaynak adres tanıdıksa ve saat normalse araç bunu ayırt ed
 ## Teslim dosyaları
 
 - `docs/Gun1_Olay_Analiz_Raporu.pdf`
+- `docs/Gun2_Saldiri_Adimlari.md`
 - `docs/Tasarim.pdf`
+- `docs/mimari.png`
+- `docs/Gun5_Tespit_Sonuclari.md`
+- `docs/Gun6_Atlatma.md`
 - `docs/Final_Rapor.pdf`
 - `docs/Sunum.pdf`
-- `evidence/` ölçüm çıktıları
+- `evidence/` ölçüm çıktıları ve gün 5 görüntüleri
