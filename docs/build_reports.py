@@ -9,7 +9,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import HRFlowable, Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 pdfmetrics.registerFont(TTFont("Arial", r"C:\Windows\Fonts\arial.ttf"))
 pdfmetrics.registerFont(TTFont("Arial-Bold", r"C:\Windows\Fonts\arialbd.ttf"))
@@ -68,7 +68,7 @@ def gun1():
         P("1. Künye", H),
         table([
             ["Alan", "Kayıt"],
-            ["Ad soyad ve öğrenci numarası", "Teslimden önce yazılacak."],
+            ["Ad soyad ve öğrenci numarası", "Burçin DURMUŞOĞLU. Öğrenci numarası teslimden önce yazılacak."],
             ["Seçilen olay", "Colonial Pipeline fidye yazılımı olayı. ABD, 2021."],
             ["İlgili zafiyet", "Tek bir CVE yok. Eski VPN hesabı ve çok faktörlü doğrulama eksikliği."],
         ], [52 * mm, 122 * mm]),
@@ -103,6 +103,8 @@ def tasarim():
         P("Akış", H),
         P("detector.py dosyayı okur. Her satırdan zaman, kullanıcı, kaynak adres ve sonuç çıkar. Uymayan satır sayılır ve atlanır. rules.py kuralları çalıştırır. Sonuç JSON dosyasına yazılır."),
         P("log dosyası → satır okuma → kural → JSON alarm", B),
+        Image(str(DOCS / "mimari.png"), width=174 * mm, height=57 * mm),
+        Spacer(1, 6),
         P("Kurallar", H),
         table([
             ["Kural", "Tür", "Gerekçe"],
@@ -173,6 +175,28 @@ def final():
         P("İlk bakılacak yer VPN giriş kaydı olurdu. Eski profilin ikinci adım istemediği biliniyorsa, o profile gelen her başarılı giriş ayrıca incelenirdi. Yeni bir kaynak adres veya mesai dışı saat, parolanın doğru olmasına bakılmadan sorulurdu. Kalıcı önlem, eski VPN profilini kapatmak ve uzaktan girişte ikinci doğrulamayı zorunlu tutmaktır. Tespit aracı bu önlemin yerine geçmez. Önlem alınana kadar kaydı görünür tutar."),
         P("Kuruma bırakılacak iş listesi kısa. Eski VPN profili kapatılmalı. Uzaktan girişte ikinci doğrulama zorunlu olmalı. Giriş kayıtları tek yerde toplanmalı ve yeni kaynak adres için alarm üretilmeli. Kullanılmayan hesaplar kapatılmalı. Fidye notu görüldükten sonra değil, ilk şüpheli girişte bakılmalı."),
         P("Bu projede araç o kaydın yerine geçmiyor. Yaptığı iş, laboratuvarda üretilen SSH kaydını okumak ve yukarıdaki altı duruma bakmak. Colonial’ın kendi VPN kaydı yayımlanmadığı için araç o dosya üzerinde denenmedi. Bu sınır raporda duruyor."),
+        P("Gün gün yapılan iş", H),
+        P("Gün 1’de olayın kamuya açık zaman çizelgesi ve ATT&amp;CK eşlemesi yazıldı. Gün 2’de SSH laboratuvarı kuruldu ve giriş kaydı alındı. Gün 3’te kurallar ve akış yazıldı. Gün 4’te detector.py, rules.py ve testler eklendi. Gün 5’te örnek kayıt ve canlı laboratuvar kaydı ayrı ayrı çalıştırıldı. Gün 6’da yavaş deneme ilk sürümü geçti, pencere uzatıldı. Gün 7’de bu rapor ve sunum notu toplandı."),
+        P("Çalıştırma sırası", H),
+        P("python -m pip install -r requirements.txt"),
+        P("docker compose -f lab/docker-compose.yml up -d --build"),
+        P("python lab/replay.py"),
+        P("docker logs -t colonial-lab-ssh"),
+        P("python detector.py --input evidence/lab-auth.log --baseline evidence/lab-baseline.log --output evidence/lab-alerts.json"),
+        P("python -m unittest discover -s tests -v"),
+        P("Testlerin son koşusunda 6 test geçti. Saldırı kaydı alarm üretti. Normal kayıt üretmedi. Yavaş kayıt ilk sürümü geçti, ikinci sürüm yakaladı. Uzak adrese replay reddedildi."),
+        P("Kural bazında ölçüm", H),
+        table([
+            ["Kural", "Saldırı kaydı", "Normal kayıt", "Canlı lab"],
+            ["RULE-FAIL-BURST", "var", "yok", "var"],
+            ["RULE-SLOW-BURST", "var", "yok", "var"],
+            ["RULE-FAIL-THEN-SUCCESS", "var", "yok", "var"],
+            ["RULE-NEW-SOURCE", "var", "yok", "yok, baseline aynı adres"],
+            ["RULE-ODD-HOUR", "var", "yok", "yok, saat 15:53 UTC"],
+            ["RULE-DORMANT", "var", "yok", "yok, lab hesabı yeni"],
+        ], [52 * mm, 36 * mm, 32 * mm, 54 * mm]),
+        Spacer(1, 6),
+        P("Bu tablo evidence/sonuclar.txt ve JSON alarm dosyalarıyla aynı sonucu gösterir. Sayılar son çalıştırmadan alındı. Sonradan değiştirilmedi."),
         P("Ek. Canlı kayıt", H),
         P("Aşağıdaki satırlar laboratuvar kaydından alındı. “Connection closed” satırları araç tarafından atlandı. Sayılan satırlar Failed ve Accepted satırlarıdır."),
         P("2026-12-26T15:52:58Z Accepted password for labuser from 172.18.0.1. Bu satır baseline oldu."),
@@ -190,7 +214,7 @@ def final():
         P("Bu ek, aracın yalnızca “çok hata var” demediğini gösteriyor. Aynı olayda saat, kaynak ve hesabın sessiz kalması da ayrı yazılıyor."),
         P("Kaynakça", H),
         P("Mandiant, Colonial Pipeline inceleme notu, Haziran 2021. Joseph Blount, ABD Senatosu ifadesi, 8 Haziran 2021. Joseph Blount, Temsilciler Meclisi ifadesi, 9 Haziran 2021. MITRE ATT&amp;CK: T1133, T1078, T1110, T1486, T1489. Yönerge: Geri Dön ve Durdur, v1.0, Aralık 2026."),
-        P("Ad soyad ve öğrenci numarası teslimden önce eklenecek. Depo adresi GitHub’a yüklendikten sonra bu dosyanın yanına yazılacak."),
+        P("Ad soyad: Burçin DURMUŞOĞLU. Öğrenci numarası teslimden önce yazılacak. Depo: https://github.com/burcindr/geri-don-ve-durdur"),
     ])
 
 
