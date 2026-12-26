@@ -1,0 +1,6 @@
+2021-04-20T09:14:02Z sshd: Accepted password for operator from 192.0.2.10 port 50111 ssh2
+2021-04-21T10:02:11Z sshd: Accepted password for operator from 192.0.2.10 port 50144 ssh2
+2021-04-22T08:41:55Z sshd: Failed password for operator from 192.0.2.10 port 50190 ssh2
+2021-04-22T08:42:10Z sshd: Accepted password for operator from 192.0.2.10 port 50191 ssh2
+2021-03-01T11:20:00Z sshd: Accepted password for archive from 192.0.2.18 port 49880 ssh2
+2021-04-26T16:05:40Z sshd: Accepted password for operator from 192.0.2.10 port 50302 ssh2

@@ -1,0 +1,37 @@
+Tespit sonuçları
+Tarih: 26 Aralık 2026
+
+Örnek saldırı kaydı, v2
+Girdi: samples/attack.log
+Olay: 7
+Alarm: 8
+Kurallar: FAIL-BURST, SLOW-BURST, FAIL-THEN-SUCCESS, NEW-SOURCE, ODD-HOUR, DORMANT
+
+Normal kayıt, v2
+Girdi: samples/benign.log
+Olay: 5
+Alarm: 0
+
+Yavaş deneme
+v1 alarm: 2 (NEW-SOURCE, ODD-HOUR). FAIL-BURST ve FAIL-THEN-SUCCESS yok.
+v2 alarm: 4. SLOW-BURST ve FAIL-THEN-SUCCESS eklendi.
+
+Canlı laboratuvar
+Adres: 127.0.0.1:22022
+Önce bir başarılı giriş baseline oldu.
+Sonra 5 başarısız, 1 başarılı.
+Okunan giriş satırı: 7
+Alarm: 3
+FAIL-BURST, FAIL-THEN-SUCCESS, SLOW-BURST
+Kaynak logda 172.18.0.1 göründü. Bu, Docker ağ geçidi. Dışarıdaki adres 127.0.0.1 idi.
+NEW-SOURCE çıkmadı, çünkü baseline aynı kaynaktan alınmıştı.
+ODD-HOUR çıkmadı, çünkü giriş 15:53 UTC, yani kuralın baktığı saat aralığının içinde.
+
+Yanlış pozitif
+Normal kayıt üzerinde 0 alarm.
+Canlı baseline girişinden sonra saldırıdan önce alarm üretilmedi. Saldırı replay'inden sonra 3 alarm.
+
+Atlatma
+Yavaş deneme samples/evasion_slow.log ile yapıldı. Eşleşmiş bir sınıf arkadaşı yoktu. Deneme yerelde tekrarlandı.
+v1 kısa pencereye baktığı için yavaş denemeyi kaçırdı.
+v2 pencereyi 120 dakikaya çıkardı ve SLOW-BURST kuralını ekledi. Aynı kayıt yakalandı.

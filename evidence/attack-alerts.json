@@ -1,0 +1,73 @@
+{
+  "input": "samples\\attack.log",
+  "profile": "v2",
+  "events": 7,
+  "skipped_lines": 0,
+  "alert_count": 8,
+  "alerts": [
+    {
+      "timestamp": "2021-04-29T02:12:02Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-FAIL-BURST",
+      "attack_id": "T1110",
+      "severity": "high",
+      "evidence": "5 failed logins for operator from 198.51.100.24 within 10 minutes."
+    },
+    {
+      "timestamp": "2021-04-29T02:12:02Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-SLOW-BURST",
+      "attack_id": "T1110",
+      "severity": "high",
+      "evidence": "5 failed logins for operator from 198.51.100.24 within 120 minutes."
+    },
+    {
+      "timestamp": "2021-04-29T02:12:40Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-FAIL-THEN-SUCCESS",
+      "attack_id": "T1078",
+      "severity": "high",
+      "evidence": "5 failed logins for operator from 198.51.100.24 were followed by a successful login."
+    },
+    {
+      "timestamp": "2021-04-29T02:12:40Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-NEW-SOURCE",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in from 198.51.100.24, which is not in the baseline for this account."
+    },
+    {
+      "timestamp": "2021-04-29T02:12:40Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-ODD-HOUR",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in at 2021-04-29T02:12:40Z, outside 07:00-20:00."
+    },
+    {
+      "timestamp": "2021-04-29T02:18:11Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-DORMANT",
+      "attack_id": "T1078",
+      "severity": "high",
+      "evidence": "archive logged in after 58 days without a baseline login."
+    },
+    {
+      "timestamp": "2021-04-29T02:18:11Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-NEW-SOURCE",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "archive logged in from 198.51.100.24, which is not in the baseline for this account."
+    },
+    {
+      "timestamp": "2021-04-29T02:18:11Z",
+      "source": "198.51.100.24",
+      "rule": "RULE-ODD-HOUR",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "archive logged in at 2021-04-29T02:18:11Z, outside 07:00-20:00."
+    }
+  ]
+}

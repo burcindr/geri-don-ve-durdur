@@ -1,0 +1,8 @@
+{
+  "input": "samples\\benign.log",
+  "profile": "v2",
+  "events": 5,
+  "skipped_lines": 0,
+  "alert_count": 0,
+  "alerts": []
+}

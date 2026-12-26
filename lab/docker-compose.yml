@@ -1,0 +1,6 @@
+services:
+  remote-access:
+    build: .
+    container_name: colonial-lab-ssh
+    ports:
+      - "127.0.0.1:22022:22"

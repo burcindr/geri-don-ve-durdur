@@ -1,0 +1,41 @@
+{
+  "input": "samples\\evasion_slow.log",
+  "profile": "v2",
+  "events": 5,
+  "skipped_lines": 0,
+  "alert_count": 4,
+  "alerts": [
+    {
+      "timestamp": "2021-04-29T02:00:00Z",
+      "source": "198.51.100.77",
+      "rule": "RULE-SLOW-BURST",
+      "attack_id": "T1110",
+      "severity": "high",
+      "evidence": "4 failed logins for operator from 198.51.100.77 within 120 minutes."
+    },
+    {
+      "timestamp": "2021-04-29T02:10:00Z",
+      "source": "198.51.100.77",
+      "rule": "RULE-FAIL-THEN-SUCCESS",
+      "attack_id": "T1078",
+      "severity": "high",
+      "evidence": "4 failed logins for operator from 198.51.100.77 were followed by a successful login."
+    },
+    {
+      "timestamp": "2021-04-29T02:10:00Z",
+      "source": "198.51.100.77",
+      "rule": "RULE-NEW-SOURCE",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in from 198.51.100.77, which is not in the baseline for this account."
+    },
+    {
+      "timestamp": "2021-04-29T02:10:00Z",
+      "source": "198.51.100.77",
+      "rule": "RULE-ODD-HOUR",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in at 2021-04-29T02:10:00Z, outside 07:00-20:00."
+    }
+  ]
+}
