@@ -68,7 +68,7 @@ def gun1():
         P("1. Künye", H),
         table([
             ["Alan", "Kayıt"],
-            ["Ad soyad ve öğrenci numarası", "Burçin DURMUŞOĞLU. Öğrenci numarası teslimden önce yazılacak."],
+            ["Ad soyad", "Burçin DURMUŞOĞLU"],
             ["Seçilen olay", "Colonial Pipeline fidye yazılımı olayı. ABD, 2021."],
             ["İlgili zafiyet", "Tek bir CVE yok. Eski VPN hesabı ve çok faktörlü doğrulama eksikliği."],
         ], [52 * mm, 122 * mm]),
@@ -214,7 +214,7 @@ def final():
         P("Bu ek, aracın yalnızca “çok hata var” demediğini gösteriyor. Aynı olayda saat, kaynak ve hesabın sessiz kalması da ayrı yazılıyor."),
         P("Kaynakça", H),
         P("Mandiant, Colonial Pipeline inceleme notu, Haziran 2021. Joseph Blount, ABD Senatosu ifadesi, 8 Haziran 2021. Joseph Blount, Temsilciler Meclisi ifadesi, 9 Haziran 2021. MITRE ATT&amp;CK: T1133, T1078, T1110, T1486, T1489. Yönerge: Geri Dön ve Durdur, v1.0, Aralık 2026."),
-        P("Ad soyad: Burçin DURMUŞOĞLU. Öğrenci numarası teslimden önce yazılacak. Depo: https://github.com/burcindr/geri-don-ve-durdur"),
+        P("Ad soyad: Burçin DURMUŞOĞLU. Depo: https://github.com/burcindr/geri-don-ve-durdur"),
     ])
 
 
