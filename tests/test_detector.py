@@ -82,6 +82,21 @@ class DetectorTests(unittest.TestCase):
         names = {item["rule"] for item in run_rules(rows, baseline, "v2")}
         self.assertIn("RULE-SPLIT-SOURCE", names)
 
+    def test_rotated_sources_are_caught(self):
+        rows, _ = events("atlatma_rotate.log")
+        baseline, _ = events("baseline.log")
+        names = {item["rule"] for item in run_rules(rows, baseline, "v2")}
+        self.assertIn("RULE-SPLIT-SOURCE", names)
+
+    def test_measurement_has_no_false_alarm_on_quiet_logs(self):
+        from olcum import measure
+        rows, score = measure()
+        self.assertEqual(score["fp"], 0)
+        self.assertEqual(score["fn"], 0)
+        self.assertEqual(score["tpr"], 1)
+        self.assertEqual(score["fpr"], 0)
+        self.assertEqual(len(rows), 7)
+
     def test_replay_refuses_a_remote_host(self):
         command = [sys.executable, str(ROOT / "lab" / "replay.py"), "--host", "example.com"]
         completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)

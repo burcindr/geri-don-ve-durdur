@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssh-server \
+    && apt-get install -y --no-install-recommends openssh-server rsyslog \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -s /bin/bash labuser \
     && echo "labuser:LabOnly-2026" | chpasswd \
@@ -13,7 +13,12 @@ RUN printf '%s\n' \
     'KbdInteractiveAuthentication no' \
     'PermitRootLogin no' \
     'UsePAM no' \
+    'SyslogFacility AUTH' \
     > /etc/ssh/sshd_config
 
+COPY rsyslog-ssh.conf /etc/rsyslog.d/ssh-forward.conf
+COPY baslat.sh /baslat.sh
+RUN chmod +x /baslat.sh
+
 EXPOSE 22
-CMD ["/usr/sbin/sshd", "-D", "-e"]
+CMD ["/baslat.sh"]

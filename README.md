@@ -24,11 +24,17 @@ Laboratuvar:
 
 ```
 docker compose -f lab/docker-compose.yml up -d --build
-python lab/replay.py
-docker logs -t colonial-lab-ssh
+python lab/yakala.py --output evidence/lab-normal.pcap --islem baseline
+python lab/yakala.py --output evidence/lab-saldiri.pcap --islem replay
 ```
 
-`lab/replay.py` yalnızca `127.0.0.1` kabul eder. Lab kullanıcısı `labuser`, parola yalnızca bu laboratuvar içindir.
+SSH kaydı `colonial-lab-log` kabında toplanır. `lab/replay.py` yalnızca `127.0.0.1` kabul eder. Lab kullanıcısı `labuser`, parola yalnızca bu laboratuvar içindir.
+
+Ölçüm:
+
+```
+python olcum.py
+```
 
 ## Kurallar
 
@@ -50,7 +56,7 @@ Her alarmda zaman, kaynak, kural adı, ATT&CK kimliği, önem ve kanıt vardır.
 python -m unittest discover -s tests -v
 ```
 
-Saldırı kaydı alarm üretir. Normal kayıt üretmez. Yavaş deneme v1'i atlatır, v2 yakalar. Uzak adrese replay reddedilir.
+Saldırı kaydı alarm üretir. Normal kayıt üretmez. Yavaş deneme v1'i atlatır, v2 yakalar. Uzak adrese replay reddedilir. `olcum.py` örnek kayıtlarda TPR 1.00, FPR 0.00 verdi.
 
 ## Bilinen sınırlar
 
@@ -70,8 +76,10 @@ Parola doğruysa, kaynak adres tanıdıksa ve saat normalse araç bunu ayırt ed
 - `docs/Gun6_Atlatma.md`
 - `docs/Final_Rapor.pdf`
 - `docs/Sunum.pdf`
-- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-alerts.json`
-- `evidence/gun5/` gün 5 görüntüleri
+- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-toplanan.log`, `evidence/lab-alerts.json`
+- `evidence/lab-normal.pcap`, `evidence/lab-saldiri.pcap`
+- `evidence/gun5/` ve `evidence/gun6/` görüntüleri
+- `olcum.py`
 
 PDF raporların içinde önce Türkçe, sonra İngilizce metin vardır.
 
@@ -103,11 +111,17 @@ Lab:
 
 ```
 docker compose -f lab/docker-compose.yml up -d --build
-python lab/replay.py
-docker logs -t colonial-lab-ssh
+python lab/yakala.py --output evidence/lab-normal.pcap --islem baseline
+python lab/yakala.py --output evidence/lab-saldiri.pcap --islem replay
 ```
 
-`lab/replay.py` accepts only `127.0.0.1`. The lab user is `labuser`. The password is only for this lab.
+The SSH log is collected in the `colonial-lab-log` container. `lab/replay.py` accepts only `127.0.0.1`. The lab user is `labuser`. The password is only for this lab.
+
+Measurement:
+
+```
+python olcum.py
+```
 
 ## Rules
 
@@ -129,7 +143,7 @@ Each alert has time, source, rule name, ATT&CK id, severity, and evidence.
 python -m unittest discover -s tests -v
 ```
 
-The attack log raises alerts. The normal log does not. The slow attempt bypasses v1 and is caught by v2. Replay to a remote address is rejected.
+The attack log raises alerts. The normal log does not. The slow attempt bypasses v1 and is caught by v2. Replay to a remote address is rejected. On the sample logs, `olcum.py` gave TPR 1.00 and FPR 0.00.
 
 ## Known limits
 
@@ -149,7 +163,9 @@ Addresses in the sample logs are documentation addresses: `192.0.2.0/24` and `19
 - `docs/Gun6_Atlatma.md`
 - `docs/Final_Rapor.pdf`
 - `docs/Sunum.pdf`
-- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-alerts.json`
-- `evidence/gun5/` day-5 screenshots
+- `evidence/lab-auth.log`, `evidence/lab-baseline.log`, `evidence/lab-toplanan.log`, `evidence/lab-alerts.json`
+- `evidence/lab-normal.pcap`, `evidence/lab-saldiri.pcap`
+- `evidence/gun5/` and `evidence/gun6/` screenshots
+- `olcum.py`
 
 The PDF reports contain the Turkish text first, then the English text.

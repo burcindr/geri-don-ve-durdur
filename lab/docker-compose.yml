@@ -1,6 +1,22 @@
 services:
+  logserver:
+    build: ./logserver
+    container_name: colonial-lab-log
+    volumes:
+      - ./toplanan:/var/log/remote
+    networks:
+      - labnet
+
   remote-access:
     build: .
     container_name: colonial-lab-ssh
     ports:
       - "127.0.0.1:22022:22"
+    depends_on:
+      - logserver
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    name: colonial-labnet

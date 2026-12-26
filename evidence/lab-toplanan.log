@@ -1,0 +1,17 @@
+2026-12-26T17:16:28+00:00 5ed3ef5a22f4 sshd[1]: Server listening on 0.0.0.0 port 22.
+2026-12-26T17:16:28+00:00 5ed3ef5a22f4 sshd[1]: Server listening on :: port 22.
+2026-12-26T17:16:29+00:00 5ed3ef5a22f4 rsyslogd: imklog: cannot open kernel log (/proc/kmsg): Operation not permitted.
+2026-12-26T17:16:29+00:00 5ed3ef5a22f4 rsyslogd: activation of module imklog failed [v8.2302.0 try https://www.rsyslog.com/e/2145 ]
+2026-12-26T17:16:29+00:00 5ed3ef5a22f4 rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-12-26T17:16:42+00:00 5ed3ef5a22f4 sshd[12]: Accepted password for labuser from 172.19.0.1 port 35528 ssh2
+2026-12-26T17:16:46+00:00 5ed3ef5a22f4 sshd[15]: Failed password for labuser from 172.19.0.1 port 43004 ssh2
+2026-12-26T17:16:46+00:00 5ed3ef5a22f4 sshd[15]: Connection closed by authenticating user labuser 172.19.0.1 port 43004 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[17]: Failed password for labuser from 172.19.0.1 port 43012 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[17]: Connection closed by authenticating user labuser 172.19.0.1 port 43012 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[19]: Failed password for labuser from 172.19.0.1 port 43020 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[19]: Connection closed by authenticating user labuser 172.19.0.1 port 43020 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[21]: Failed password for labuser from 172.19.0.1 port 43036 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[21]: Connection closed by authenticating user labuser 172.19.0.1 port 43036 [preauth]
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[23]: Failed password for labuser from 172.19.0.1 port 43042 ssh2
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[23]: Connection closed by authenticating user labuser 172.19.0.1 port 43042 [preauth]
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[25]: Accepted password for labuser from 172.19.0.1 port 43054 ssh2

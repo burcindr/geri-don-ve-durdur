@@ -1,14 +1,11 @@
-2026-12-26T17:00:08.981513546Z Server listening on 0.0.0.0 port 22.
-2026-12-26T17:00:08.981546714Z Server listening on :: port 22.
-2026-12-26T17:00:11.291344058Z Accepted password for labuser from 172.18.0.1 port 59082 ssh2
-2026-12-26T17:00:11.616622770Z Failed password for labuser from 172.18.0.1 port 59090 ssh2
-2026-12-26T17:00:11.631473433Z Connection closed by authenticating user labuser 172.18.0.1 port 59090 [preauth]
-2026-12-26T17:00:11.969512498Z Failed password for labuser from 172.18.0.1 port 59100 ssh2
-2026-12-26T17:00:11.971629658Z Connection closed by authenticating user labuser 172.18.0.1 port 59100 [preauth]
-2026-12-26T17:00:12.321191392Z Failed password for labuser from 172.18.0.1 port 59108 ssh2
-2026-12-26T17:00:12.335240573Z Connection closed by authenticating user labuser 172.18.0.1 port 59108 [preauth]
-2026-12-26T17:00:12.674398972Z Failed password for labuser from 172.18.0.1 port 59116 ssh2
-2026-12-26T17:00:12.679602032Z Connection closed by authenticating user labuser 172.18.0.1 port 59116 [preauth]
-2026-12-26T17:00:13.024262147Z Failed password for labuser from 172.18.0.1 port 59132 ssh2
-2026-12-26T17:00:13.039385537Z Connection closed by authenticating user labuser 172.18.0.1 port 59132 [preauth]
-2026-12-26T17:00:13.381857962Z Accepted password for labuser from 172.18.0.1 port 59144 ssh2
+2026-12-26T17:16:46+00:00 5ed3ef5a22f4 sshd[15]: Failed password for labuser from 172.19.0.1 port 43004 ssh2
+2026-12-26T17:16:46+00:00 5ed3ef5a22f4 sshd[15]: Connection closed by authenticating user labuser 172.19.0.1 port 43004 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[17]: Failed password for labuser from 172.19.0.1 port 43012 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[17]: Connection closed by authenticating user labuser 172.19.0.1 port 43012 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[19]: Failed password for labuser from 172.19.0.1 port 43020 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[19]: Connection closed by authenticating user labuser 172.19.0.1 port 43020 [preauth]
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[21]: Failed password for labuser from 172.19.0.1 port 43036 ssh2
+2026-12-26T17:16:47+00:00 5ed3ef5a22f4 sshd[21]: Connection closed by authenticating user labuser 172.19.0.1 port 43036 [preauth]
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[23]: Failed password for labuser from 172.19.0.1 port 43042 ssh2
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[23]: Connection closed by authenticating user labuser 172.19.0.1 port 43042 [preauth]
+2026-12-26T17:16:48+00:00 5ed3ef5a22f4 sshd[25]: Accepted password for labuser from 172.19.0.1 port 43054 ssh2
