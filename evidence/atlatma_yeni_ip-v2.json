@@ -1,0 +1,25 @@
+{
+  "input": "samples/atlatma_yeni_ip.log",
+  "profile": "v2",
+  "events": 1,
+  "skipped_lines": 0,
+  "alert_count": 2,
+  "alerts": [
+    {
+      "timestamp": "2021-04-29T02:40:11Z",
+      "source": "198.51.100.90",
+      "rule": "RULE-NEW-SOURCE",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in from 198.51.100.90, which is not in the baseline for this account."
+    },
+    {
+      "timestamp": "2021-04-29T02:40:11Z",
+      "source": "198.51.100.90",
+      "rule": "RULE-ODD-HOUR",
+      "attack_id": "T1078",
+      "severity": "medium",
+      "evidence": "operator logged in at 2021-04-29T02:40:11Z, outside 07:00-20:00."
+    }
+  ]
+}

@@ -32,6 +32,7 @@ Normal kayıt üzerinde 0 alarm.
 Canlı baseline girişinden sonra saldırıdan önce alarm üretilmedi. Saldırı replay'inden sonra 3 alarm.
 
 Atlatma
-Yavaş deneme samples/evasion_slow.log ile yapıldı. Eşleşmiş bir sınıf arkadaşı yoktu. Deneme yerelde tekrarlandı.
-v1 kısa pencereye baktığı için yavaş denemeyi kaçırdı.
-v2 pencereyi 120 dakikaya çıkardı ve SLOW-BURST kuralını ekledi. Aynı kayıt yakalandı.
+Atlatma sınıf eşleşmesi olmadan, tek başıma yapıldı.
+Yavaş deneme: v1 kaçırdı, v2 yakaladı.
+İki adrese bölünen deneme: yamadan önce alarm yoktu, yamadan sonra RULE-SPLIT-SOURCE yakaladı.
+Tanıdık adres ve mesai saatindeki tek doğru giriş alarm üretmedi.

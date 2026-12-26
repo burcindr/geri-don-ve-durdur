@@ -37,6 +37,7 @@ docker logs -t colonial-lab-ssh
 | RULE-FAIL-BURST | eşik | 10 dakikada aynı kaynaktan 5 başarısız giriş |
 | RULE-SLOW-BURST | eşik | 120 dakikada aynı kaynaktan 4 başarısız giriş. v2 ile geldi |
 | RULE-FAIL-THEN-SUCCESS | davranış | başarısız denemelerin ardından başarılı giriş |
+| RULE-SPLIT-SOURCE | davranış | hatalar başka adreslerden gelir, başarı tanıdık adresten olur. v2 yaması |
 | RULE-NEW-SOURCE | imza | hesabın daha önce kullanmadığı kaynak adresi |
 | RULE-ODD-HOUR | davranış | 07:00-20:00 dışı başarılı giriş |
 | RULE-DORMANT | davranış | 30 gündür girmeyen hesabın yeniden açılması |

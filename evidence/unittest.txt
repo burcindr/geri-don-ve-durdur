@@ -4,8 +4,9 @@ test_benign_log_stays_quiet (test_detector.DetectorTests.test_benign_log_stays_q
 test_cli_writes_json (test_detector.DetectorTests.test_cli_writes_json) ... ok
 test_replay_refuses_a_remote_host (test_detector.DetectorTests.test_replay_refuses_a_remote_host) ... ok
 test_slow_attempts_bypass_v1_and_v2_catches_them (test_detector.DetectorTests.test_slow_attempts_bypass_v1_and_v2_catches_them) ... ok
+test_split_sources_are_caught_after_the_patch (test_detector.DetectorTests.test_split_sources_are_caught_after_the_patch) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.348s
+Ran 7 tests in 0.351s
 
 OK

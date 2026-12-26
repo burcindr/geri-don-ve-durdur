@@ -1,0 +1,8 @@
+{
+  "input": "samples/atlatma_tanidik_ip.log",
+  "profile": "v2",
+  "events": 1,
+  "skipped_lines": 0,
+  "alert_count": 0,
+  "alerts": []
+}

@@ -25,6 +25,8 @@ def run_rules(events, baseline, profile_name="v2"):
     if profile["slow_window"]:
         alerts.extend(fail_burst(events, profile, "RULE-SLOW-BURST", profile["slow_window"], profile["slow_count"]))
     alerts.extend(fail_then_success(events, profile))
+    if profile_name == "v2":
+        alerts.extend(user_fail_then_success(events, profile))
     alerts.extend(new_source(events, baseline))
     alerts.extend(odd_hour(events))
     alerts.extend(dormant(events, baseline))
@@ -89,6 +91,36 @@ def fail_then_success(events, profile):
                     "T1078",
                     "high",
                     f"{len(fails)} failed logins for {item['user']} from {item['source']} were followed by a successful login.",
+                )
+            )
+    return alerts
+
+
+def user_fail_then_success(events, profile):
+    """Catch failures split across addresses, then a success for the same user."""
+    alerts = []
+    window = timedelta(seconds=profile["pair_window"])
+    for item in events:
+        if item["result"] != "accepted":
+            continue
+        when = parse_time(item["timestamp"])
+        fails = [
+            other
+            for other in events
+            if other["result"] == "failed"
+            and other["user"] == item["user"]
+            and other["source"] != item["source"]
+            and timedelta(0) <= when - parse_time(other["timestamp"]) <= window
+        ]
+        sources = {other["source"] for other in fails}
+        if len(fails) >= 3 and len(sources) >= 2:
+            alerts.append(
+                alert(
+                    item,
+                    "RULE-SPLIT-SOURCE",
+                    "T1110",
+                    "high",
+                    f"{len(fails)} failed logins for {item['user']} came from {len(sources)} other addresses, then the login succeeded from {item['source']}.",
                 )
             )
     return alerts

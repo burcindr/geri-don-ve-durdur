@@ -76,6 +76,12 @@ class DetectorTests(unittest.TestCase):
         self.assertGreaterEqual(payload["alert_count"], 4)
         output.unlink()
 
+    def test_split_sources_are_caught_after_the_patch(self):
+        rows, _ = events("atlatma_iki_ip.log")
+        baseline, _ = events("baseline.log")
+        names = {item["rule"] for item in run_rules(rows, baseline, "v2")}
+        self.assertIn("RULE-SPLIT-SOURCE", names)
+
     def test_replay_refuses_a_remote_host(self):
         command = [sys.executable, str(ROOT / "lab" / "replay.py"), "--host", "example.com"]
         completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
